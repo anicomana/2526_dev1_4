@@ -25,12 +25,12 @@ public class SpawnManager : MonoBehaviour
         return randomPos;
     }
 
-    public void SpawnEnemy ()
+    public void SpawnEnemy()
     {
         Instantiate(enemyPrefab, GenerateSpawnPos(), enemyPrefab.transform.rotation);
     }
 
-    public void SpawnPlayer ()
+    public void SpawnPlayer()
     {
         Instantiate(playerPrefab, new Vector3(0, 1, 0), playerPrefab.transform.rotation);
     }

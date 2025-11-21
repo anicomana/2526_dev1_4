@@ -25,6 +25,7 @@ public class PlayerController : MonoBehaviour
             Debug.Log("Player fell!");
             Destroy(gameObject);
             isAlive = false;
+            Object.FindFirstObjectByType<GameManager>().OnPlayerDeath();
         }
 
     }

@@ -7,23 +7,24 @@ public class GameManager : MonoBehaviour
     private Enemy enemy;
     void Start()
     {
-         spawnManager = GetComponent<SpawnManager>();
-         playerController = GetComponent<PlayerController>();
-         enemy = GetComponent<Enemy>();
+        spawnManager = Object.FindAnyObjectByType<SpawnManager>();
+        playerController = Object.FindAnyObjectByType<PlayerController>();
+        enemy = Object.FindAnyObjectByType<Enemy>();
     }
 
     void Update()
     {
-        if (playerController != null && !playerController.isAlive)
-        {
-            spawnManager.SpawnPlayer();
-            Debug.Log("Player is dead. Restarting game...");
-        }
 
-        if (enemy != null && !enemy.isAlive)
-        {
-            spawnManager.SpawnEnemy();
-            Debug.Log("Enemy is dead. Spawning new enemy...");
-        }
+    }
+    public void OnPlayerDeath()
+    {
+        Debug.Log("GM:Player ded");
+        spawnManager.SpawnPlayer();
+    }
+
+    public void OnEnemyDeath()
+    {
+        Debug.Log("GM:Enemy ded");
+        spawnManager.SpawnEnemy();
     }
 }
