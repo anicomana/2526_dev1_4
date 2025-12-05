@@ -151,3 +151,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 5
   isAlive: 1
+  hasPowerup: 0
+  powerupStrength: 10
+  powerupIndicator: {fileID: 5525702060590412838, guid: 934c00a4ed3bde2418a6642768f2c0e0, type: 3}

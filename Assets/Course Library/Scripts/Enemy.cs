@@ -3,9 +3,11 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     public float speed;
+    public bool isAlive = true;
+
     private Rigidbody enemyRb;
     private GameObject player;
-    public bool isAlive = true;
+
     void Start()
     {
         enemyRb = GetComponent<Rigidbody>();
@@ -22,7 +24,6 @@ public class Enemy : MonoBehaviour
 
         if (transform.position.y < -10)
         {
-            Debug.Log("Enemy fell!");
             Destroy(gameObject);
             isAlive = false;
             Object.FindFirstObjectByType<GameManager>().OnEnemyDeath();
@@ -34,7 +35,6 @@ public class Enemy : MonoBehaviour
         if (other.gameObject.CompareTag("Ground"))
         {
             isAlive = true;
-            Debug.Log("Enemy on ground.");
         }
     }
 

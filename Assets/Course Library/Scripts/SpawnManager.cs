@@ -4,11 +4,14 @@ public class SpawnManager : MonoBehaviour
 {
     public GameObject enemyPrefab;
     public GameObject playerPrefab;
+    public GameObject powerupPrefab;
+    public int enemyCount = 3;
+
     private float spawnRangeX = 9;
 
     void Start()
     {
-        SpawnEnemy();
+        SpawnEnemyWave();
         SpawnPlayer();
     }
 
@@ -21,17 +24,29 @@ public class SpawnManager : MonoBehaviour
     {
         float randomX = Random.Range(-spawnRangeX, spawnRangeX);
         float randomZ = Random.Range(-spawnRangeX, spawnRangeX);
-        Vector2 randomPos = new Vector2(randomX, randomZ);
+        Vector3 randomPos = new Vector3(randomX, 0.1f, randomZ);
         return randomPos;
     }
 
-    public void SpawnEnemy()
+    public void SpawnEnemyWave()
     {
-        Instantiate(enemyPrefab, GenerateSpawnPos(), enemyPrefab.transform.rotation);
+        for (int i = 0; i < enemyCount; i++)
+        {
+            Instantiate(enemyPrefab, GenerateSpawnPos(), enemyPrefab.transform.rotation);
+
+        }
+
+        SpawnPowerup();
+
     }
 
     public void SpawnPlayer()
     {
         Instantiate(playerPrefab, new Vector3(0, 1, 0), playerPrefab.transform.rotation);
+    }
+
+    public void SpawnPowerup()
+    {
+        Instantiate(powerupPrefab, GenerateSpawnPos(), powerupPrefab.transform.rotation);
     }
 }

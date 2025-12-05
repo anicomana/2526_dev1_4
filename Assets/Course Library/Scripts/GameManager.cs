@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     {
 
     }
+
     public void OnPlayerDeath()
     {
         Debug.Log("GM:Player ded");
@@ -21,6 +22,17 @@ public class GameManager : MonoBehaviour
     public void OnEnemyDeath()
     {
         Debug.Log("GM:Enemy ded");
-        spawnManager.SpawnEnemy();
+        Enemy[] allEnemies = Object.FindObjectsByType<Enemy>(FindObjectsSortMode.None);
+        if (allEnemies.Length == 1)
+        {
+            spawnManager.SpawnEnemyWave();
+        }
+    }
+    public void PowerupRespawn()
+    {
+        Debug.Log("GM: Power-Up respawn");
+        spawnManager.SpawnPowerup();
     }
 }
+
+
