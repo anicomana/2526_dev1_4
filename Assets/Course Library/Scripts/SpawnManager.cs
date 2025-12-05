@@ -5,8 +5,8 @@ public class SpawnManager : MonoBehaviour
     public GameObject enemyPrefab;
     public GameObject playerPrefab;
     public GameObject powerupPrefab;
-    public int enemyCount = 3;
 
+    private PlayerController playerController;
     private float spawnRangeX = 9;
 
     void Start()
@@ -30,7 +30,7 @@ public class SpawnManager : MonoBehaviour
 
     public void SpawnEnemyWave()
     {
-        for (int i = 0; i < enemyCount; i++)
+        for (int i = 0; i < 3; i++)
         {
             Instantiate(enemyPrefab, GenerateSpawnPos(), enemyPrefab.transform.rotation);
 
@@ -43,6 +43,8 @@ public class SpawnManager : MonoBehaviour
     public void SpawnPlayer()
     {
         Instantiate(playerPrefab, new Vector3(0, 1, 0), playerPrefab.transform.rotation);
+        Instantiate(powerupPrefab, new Vector3(0, 1, 0), powerupPrefab.transform.rotation);
+        playerController.powerupIndicator.SetActive(false);
     }
 
     public void SpawnPowerup()

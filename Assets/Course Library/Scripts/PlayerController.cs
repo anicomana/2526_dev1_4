@@ -10,7 +10,7 @@ public class PlayerController : MonoBehaviour
     public bool hasPowerup;
     public float powerupStrength = 10.0f;
 
-    private GameObject powerupIndicator;
+    public GameObject powerupIndicator;
     private Rigidbody playerRb;
     private GameObject focalPoint;
     private SpawnManager spawnManager;
@@ -21,7 +21,6 @@ public class PlayerController : MonoBehaviour
         spawnManager = Object.FindAnyObjectByType<SpawnManager>();
         focalPoint = GameObject.Find("Focal Point");
         isAlive = true;
-        powerupIndicator = GameObject.Find("PowerupIndicator");
         powerupIndicator.SetActive(false);
     }
 
@@ -37,6 +36,11 @@ public class PlayerController : MonoBehaviour
         {
             Debug.Log("Player fell!");
             Destroy(gameObject);
+            Destroy(powerupIndicator); /*Destroying assets is not permitted to avoid data loss.
+If you really want to remove an asset use DestroyImmediate (theObject, true);
+UnityEngine.Object:Destroy (UnityEngine.Object)
+PlayerController:Update () (at Assets/Course Library/Scripts/PlayerController.cs:39)
+*/
             isAlive = false;
             Object.FindFirstObjectByType<GameManager>().OnPlayerDeath();
         }
